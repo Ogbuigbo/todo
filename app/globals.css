@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* TaskFlow theme variables – use with data-theme="dark" | "light" */
+[data-theme="dark"] {
+  --tf-bg: #0a0a0f;
+  --tf-surface: #111118;
+  --tf-surface2: #1a1a24;
+  --tf-surface3: #22222f;
+  --tf-border: rgba(255, 255, 255, 0.07);
+  --tf-border-hover: rgba(255, 255, 255, 0.16);
+  --tf-text: #e8e8f0;
+  --tf-text-muted: rgba(232, 232, 240, 0.45);
+  --tf-text-dim: rgba(232, 232, 240, 0.25);
+  --tf-header-bg: rgba(10, 10, 15, 0.8);
+  --tf-sidebar-bg: rgba(10, 10, 15, 0.65);
+  --tf-card-bg: #111118;
+  --tf-drop-bg: rgba(124, 107, 250, 0.1);
+  --tf-tog-bg: #1b1b28;
+  --tf-tog-border: rgba(255, 255, 255, 0.1);
+  --tf-tog-txt: rgba(232, 232, 240, 0.45);
+  --tf-tog-act-bg: rgba(255, 255, 255, 0.1);
+  --tf-tog-act-txt: #e8e8f0;
+  --tf-scrollbar: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+  --tf-bg: #f5f5f8;
+  --tf-surface: #ffffff;
+  --tf-surface2: #fafafa;
+  --tf-surface3: #eeeef2;
+  --tf-border: rgba(0, 0, 0, 0.08);
+  --tf-border-hover: rgba(0, 0, 0, 0.14);
+  --tf-text: #1a1a2e;
+  --tf-text-muted: rgba(26, 26, 46, 0.55);
+  --tf-text-dim: rgba(26, 26, 46, 0.35);
+  --tf-header-bg: #ffffff;
+  --tf-sidebar-bg: #ffffff;
+  --tf-card-bg: #ffffff;
+  --tf-drop-bg: rgba(37, 99, 235, 0.06);
+  --tf-tog-bg: #e5e7eb;
+  --tf-tog-border: rgba(0, 0, 0, 0.1);
+  --tf-tog-txt: rgba(26, 26, 46, 0.6);
+  --tf-tog-act-bg: #ffffff;
+  --tf-tog-act-txt: #1a1a2e;
+  --tf-scrollbar: rgba(0, 0, 0, 0.12);
+}
+
+:root {
+  --tf-accent: #2563eb;
+  --tf-glow: rgba(37, 99, 235, 0.25);
+  --tf-col-w: 280px;
+}
+@media (min-width: 640px) {
+  :root {
+    --tf-col-w: 300px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --tf-col-w: 320px;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Done task title: black in light theme, normal text in dark */
+.tf-app-root .tf-done-title {
+  color: #1a1a2e;
+}
+[data-theme="dark"] .tf-app-root .tf-done-title {
+  color: var(--tf-text);
+}
+
+/* All column cards: consistent size and padding */
+.tf-app-root .tf-task-card {
+  min-height: 140px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Sidebar tree: horizontal branch from vertical line to each sub-item */
+.tf-app-root .tf-sidebar-leaf {
+  position: relative;
+}
+.tf-app-root .tf-sidebar-leaf::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--tf-border);
+  transform: translateY(-50%);
+}
+
+/* TaskFlow app base – when using the todo app page */
+.tf-app-root {
+  min-height: 100vh;
+  background: var(--tf-bg);
+  color: var(--tf-text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.tf-app-root .tf-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -5%, rgba(124, 107, 250, 0.14) 0%, transparent 58%),
+    radial-gradient(ellipse 45% 40% at 92% 102%, rgba(107, 250, 192, 0.07) 0%, transparent 58%),
+    var(--tf-bg);
+}
+
+/* Scrollbars for tf panels */
+.tf-scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tf-scrollbar) transparent;
+}
+
+.tf-scroll-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.tf-scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tf-scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--tf-scrollbar);
+  border-radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
